@@ -284,6 +284,23 @@ test('sitemap contains exactly the expected official content routes', async ({
   expect(xml).not.toContain('shams-portfolio-');
 });
 
+test('sitemap reports the significant service updates without changing the project dates', async ({ request }) => {
+  const response = await request.get('/sitemap.xml');
+  expect(response.ok()).toBeTruthy();
+  const urls = (await response.text()).match(/<url>[\s\S]*?<\/url>/g) ?? [];
+  const entry = (locale: string, path: string) => urls.find(
+    (url) => url.includes(`<loc>${siteUrl}/${locale}${path}</loc>`)
+  );
+  for (const locale of locales) {
+    for (const path of ['/services/consultant-informatique-bamako', '/services/developpement-application-mali', '/services/kalansup-universites']) {
+      expect(entry(locale, path)).toContain('<lastmod>2026-11-29T00:00:00.000Z</lastmod>');
+    }
+    expect(entry(locale, '/projects/kalansup')).toContain('<lastmod>2026-11-27T00:00:00.000Z</lastmod>');
+  }
+  expect(entry('fr', '/services/maintenance-informatique-bamako'))
+    .toContain('<lastmod>2026-11-27T00:00:00.000Z</lastmod>');
+});
+
 test('robots allows the portfolio and points to the official sitemap', async ({
   request
 }) => {

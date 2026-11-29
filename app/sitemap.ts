@@ -5,7 +5,11 @@ import { maintenanceBamakoPath } from '@/lib/service-routes';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date('2026-10-31');
-  const updatedOn20261127 = new Set(['/services/kalansup-universites', '/projects/kalansup']);
+  const evidenceUpdatedOn20261129 = new Set([
+    '/services/consultant-informatique-bamako',
+    '/services/developpement-application-mali',
+    '/services/kalansup-universites'
+  ]);
   const locales = ['fr', 'en'] as const;
   const paths = [
     '',
@@ -21,9 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) =>
     (locale === 'fr' ? [...paths, maintenanceBamakoPath] : paths).map((path) => ({
       url: `${siteUrl}/${locale}${path}`,
-      lastModified: path.startsWith('/guides/')
+      lastModified: path.startsWith('/guides/') || evidenceUpdatedOn20261129.has(path)
         ? new Date('2026-11-29')
-        : updatedOn20261127.has(path) || path === maintenanceBamakoPath
+        : path === '/projects/kalansup' || path === maintenanceBamakoPath
         ? new Date('2026-11-27')
         : (locale === 'fr' && ['', '/shamsi-digital'].includes(path))
         ? new Date('2026-11-22')
