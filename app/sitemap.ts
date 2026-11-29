@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/shamsi-digital',
     '/mentions-legales',
     '/guides/choisir-consultant-informatique-mali',
+    '/guides/file-attente-clinique-mali',
     ...serviceSlugs.map((slug) => `/services/${slug}`),
     ...projectSlugs.map((slug) => `/projects/${slug}`)
   ];
@@ -20,7 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) =>
     (locale === 'fr' ? [...paths, maintenanceBamakoPath] : paths).map((path) => ({
       url: `${siteUrl}/${locale}${path}`,
-      lastModified: updatedOn20261127.has(path) || path === maintenanceBamakoPath
+      lastModified: path.startsWith('/guides/')
+        ? new Date('2026-11-29')
+        : updatedOn20261127.has(path) || path === maintenanceBamakoPath
         ? new Date('2026-11-27')
         : (locale === 'fr' && ['', '/shamsi-digital'].includes(path))
         ? new Date('2026-11-22')
