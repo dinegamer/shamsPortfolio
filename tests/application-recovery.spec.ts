@@ -5,7 +5,7 @@ const source = 'https://github.com/dinegamer/shamsPortfolio/commit/1e3c898ccafc9
 
 for (const locale of ['fr', 'en'] as const) {
   const heading = locale === 'fr'
-    ? 'On reprend votre application bloquée et on vous montre ce qui peut être remis en service.'
+    ? 'Reprise d’application web à Bamako'
     : 'We take over your stalled application and show you what can be restored.';
   const whatsappLabel = locale === 'fr' ? 'Décrire mon blocage sur WhatsApp' : 'Describe my issue on WhatsApp';
   const formLabel = locale === 'fr' ? 'Préférer le formulaire' : 'Use the contact form instead';

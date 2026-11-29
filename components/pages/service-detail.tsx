@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { Locale } from '@/i18n';
 import { serviceContent, type ServiceSlug } from '@/lib/service-content';
 import { personId, organizationId } from '@/lib/structured-data';
+import { ServiceEvidence } from '@/components/pages/service-evidence';
 import { DeliveryModes } from '@/components/delivery-modes';
 
 export function ServiceDetail({ locale, slug }: { locale: Locale; slug: ServiceSlug }) {
@@ -32,6 +33,8 @@ export function ServiceDetail({ locale, slug }: { locale: Locale; slug: ServiceS
         {page.contactSafety ? <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/65">{page.contactSafety}</p> : null}
       </div>
     </header>
+    {slug === 'kalansup-universites' ? <ServiceEvidence locale={locale} kind="campus" /> : null}
+    {slug === 'developpement-application-mali' ? <ServiceEvidence locale={locale} kind="reprise" /> : null}
     <section className="px-6 py-20"><div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2">
       <Block title={locale === 'fr' ? 'Pour qui ?' : 'Who is it for?'}><p>{page.audience}</p></Block>
       <Block title={locale === 'fr' ? 'Problèmes traités' : 'Problems addressed'}><List items={page.pains} /></Block>
@@ -75,6 +78,12 @@ export function ServiceDetail({ locale, slug }: { locale: Locale; slug: ServiceS
       </div>
     </section> : null}
     {['consultant-informatique-bamako', 'developpement-application-mali', 'consultant-si-ong'].includes(slug) ? <div className="mx-auto max-w-6xl px-6 pb-20"><DeliveryModes locale={locale} /></div> : null}
+    {slug === 'consultant-informatique-bamako' ? <div className="mx-auto max-w-6xl px-6 pb-10">
+      <Link href={`/${locale}/services/developpement-application-mali`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-400 underline underline-offset-4">
+        {locale === 'fr' ? 'Application bloquée à Bamako : voir le service de reprise et son test public' : 'Stalled app in Bamako? See the takeover service and public test'}
+        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </Link>
+    </div> : null}
     {slug === 'consultant-informatique-bamako' ? <section className="px-6 pb-20"><div className="mx-auto max-w-6xl rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:p-10"><p className="text-sm uppercase tracking-[0.25em] text-brand-400">{locale === 'fr' ? 'Ressource acheteur' : 'Buyer resource'}</p><h2 className="mt-3 text-2xl font-bold">{locale === 'fr' ? 'Comment choisir un consultant informatique au Mali ?' : 'How to choose an IT consultant in Mali'}</h2><p className="mt-3 max-w-3xl text-white/65">{locale === 'fr' ? 'Un guide transparent sur les preuves, le cadrage, les données, les pilotes et la recette — même si vous choisissez un autre prestataire.' : 'A transparent guide to evidence, scoping, data, pilots and acceptance — even if you select another provider.'}</p><Link href={`/${locale}/guides/choisir-consultant-informatique-mali`} className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-400 hover:text-brand-300">{locale === 'fr' ? 'Lire le guide' : 'Read the guide'}<ArrowRight className="h-4 w-4"/></Link></div></section> : null}
     {slug === 'kalansup-universites' && (
       <div className="mx-auto max-w-6xl px-6 pb-16">
