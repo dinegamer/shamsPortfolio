@@ -23,7 +23,7 @@ test('Consultant vers reprise : accès public au formulaire et au correctif sans
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reprise d’application web à Bamako');
   await expect(page.getByRole('link', { name: 'Lire la correction sur GitHub' })).toHaveAttribute('href', /github\.com\/dinegamer\/shamsPortfolio\/commit\//);
   await page.getByRole('link', { name: 'Essayer sur le formulaire' }).click();
-  await expect(page).toHaveURL(/\/fr\/contact/);
+  await expect(page).toHaveURL(/\/fr\/shamsi-digital\?service=developpement-application-mali#contact$/);
   await expect(page.locator('form')).toBeVisible();
 });
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { contactHref } from '@/lib/contact-options';
 import { ClipboardCheck, Database, GitPullRequest, ShieldCheck } from 'lucide-react';
 
 const icons = [ClipboardCheck, Database, ShieldCheck];
@@ -37,7 +38,7 @@ export function ServiceEvidence({ locale, kind }: { locale: 'fr' | 'en'; kind: '
       </> : <>
         <p className="mt-3 max-w-3xl leading-relaxed text-white/75">{fr ? 'Sur notre propre site : écrivez quelques mots fictifs dans le formulaire, passez à l’autre langue et revenez. Votre texte reste en place. N’envoyez rien : le test ne nécessite aucune donnée ni aucun message.' : 'On our own site: type a few fictional words in the contact form, switch languages and switch back. Your draft stays in place. Do not submit anything: no actual data or message is needed for this test.'}</p>
         <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
-          <li><Link href={`/${locale}/contact`} className="inline-flex min-h-11 items-center font-semibold text-brand-400 underline underline-offset-4">{fr ? 'Essayer sur le formulaire' : 'Try it on the contact form'}</Link></li>
+          <li><Link href={contactHref(locale, { service: 'developpement-application-mali' })} className="inline-flex min-h-11 items-center font-semibold text-brand-400 underline underline-offset-4">{fr ? 'Essayer sur le formulaire' : 'Try it on the contact form'}</Link></li>
           <li><a href="https://github.com/dinegamer/shamsPortfolio/commit/1e3c898ccafc9c61e6796e7ffcc37880360fadb8" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-400 underline underline-offset-4"><GitPullRequest aria-hidden="true" className="h-4 w-4" />{fr ? 'Lire la correction sur GitHub' : 'Read the fix on GitHub'}</a></li>
         </ul>
       </>}

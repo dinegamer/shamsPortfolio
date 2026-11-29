@@ -110,7 +110,7 @@ const fr: Record<ServiceSlug, ServicePage> = {
     whatsappMessage: 'Bonjour SHAMSI Digital, je vous contacte depuis la page Reprise d’application. Le parcours bloqué est : ',
     contactSafety: 'Pour ce premier échange, ne transmettez ni mot de passe, ni clé API, ni données personnelles de vos utilisateurs.',
     seoTitle: 'Reprise et maintenance d’application à Bamako | SHAMSI Digital',
-    seoDescription: 'Application web bloquée à Bamako ? Diagnostic, reprise du code existant et correction ciblée. Vérifiez une correction publique de SHAMSI Digital avant de nous contacter.',
+    seoDescription: 'Application web bloquée à Bamako ? Diagnostic, reprise du code existant et correction ciblée. Testez une correction publique. Intervention à Bamako et à l’international.',
     starterPackage: {
       title: 'Commencer par un seul parcours bloqué',
       scope: 'Nous choisissons une fonction précise et le résultat attendu. Le diagnostic distingue ce qui a pu être vérifié, les informations manquantes et les corrections possibles, sans présumer qu’une réécriture complète est nécessaire.',
