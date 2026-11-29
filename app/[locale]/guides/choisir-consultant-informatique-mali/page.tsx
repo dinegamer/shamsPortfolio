@@ -81,5 +81,6 @@ export default async function Guide({ params }: { params: Promise<{ locale: stri
           {['developpement-application-mali','kalansup-universites'].map((slug, i) => <li key={slug}><Link href={`/${locale}/services/${slug}`} className="inline-flex min-h-11 items-center text-brand-400 underline underline-offset-4">{page.evidence[i]}</Link></li>)}
         </ul>
       </section>
+      <p className="mt-6"><Link href={`/${locale}/guides/file-attente-clinique-mali`} className="inline-flex min-h-11 items-center text-brand-400 underline underline-offset-4">{locale === 'fr' ? 'Accueil en clinique : les tests à faire avant d’acheter' : 'Clinic reception: what to test before buying'}</Link></p>
       <div className="mt-14"><Link href={`/${locale}/services/consultant-informatique-bamako`} className="inline-flex rounded-full bg-brand-500 px-7 py-4 font-semibold text-black hover:bg-brand-400">{page.cta}</Link></div></article></main><Footer/></>;
 }
