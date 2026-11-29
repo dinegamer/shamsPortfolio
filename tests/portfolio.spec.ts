@@ -22,6 +22,7 @@ const indexedPaths = [
   '/shamsi-digital',
   '/mentions-legales',
   '/guides/choisir-consultant-informatique-mali',
+  '/guides/file-attente-clinique-mali',
   ...['consultant-informatique-bamako', 'kalansup-universites', 'kalanplus-ecoles', 'smartcare-cliniques', 'developpement-application-mali', 'consultant-si-ong'].map(slug => `/services/${slug}`),
   ...projectSlugs.map((slug) => `/projects/${slug}`)
 ];
