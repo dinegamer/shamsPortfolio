@@ -1,5 +1,5 @@
 export const contactServices = [
-  'developpement-application-mali', 'consultant-informatique-bamako',
+  'creation-application-sur-mesure-mali', 'developpement-application-mali', 'consultant-informatique-bamako',
   'data-automatisation', 'consultant-si-ong', 'kalansup-universites',
   'kalanplus-ecoles', 'smartcare-cliniques', 'formation', 'maintenance', 'other'
 ] as const;

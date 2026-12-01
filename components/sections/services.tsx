@@ -8,6 +8,7 @@ export function Services() {
   const locale = useLocale();
   const items = [
     { icon: DatabaseZap, title: locale === 'fr' ? 'Consultant informatique' : 'IT consulting', body: locale === 'fr' ? 'Diagnostic SI, cahier des charges, automatisation, data, formation et accompagnement.' : 'IT diagnosis, requirements, automation, data, training and enablement.', slug: 'consultant-informatique-bamako' },
+    { icon: Code2, title: locale === 'fr' ? 'Création d’application sur mesure' : 'Custom application development', body: locale === 'fr' ? 'Concevoir un nouvel outil web autour de votre premier parcours métier.' : 'Build a new web tool around your first business workflow.', slug: 'creation-application-sur-mesure-mali' },
     { icon: Code2, title: t('softwareTitle'), body: t('softwareBody'), slug: 'developpement-application-mali' },
     { icon: BarChart3, title: locale === 'fr' ? 'Missions SI pour ONG' : 'IT assignments for NGOs', body: locale === 'fr' ? 'Un premier lot de reporting : données existantes, indicateurs convenus et tableau de bord documenté.' : 'A first reporting package: existing data, agreed indicators and a documented dashboard.', slug: 'consultant-si-ong' },
     { icon: GraduationCap, title: 'KalanSUP', body: locale === 'fr' ? 'Pilotage académique, administratif et financier des universités.' : 'Academic, administrative and financial university operations.', slug: 'kalansup-universites' },

@@ -5,6 +5,7 @@ export const serviceSlugs = [
   'kalansup-universites',
   'kalanplus-ecoles',
   'smartcare-cliniques',
+  'creation-application-sur-mesure-mali',
   'developpement-application-mali',
   'consultant-si-ong'
 ] as const;
@@ -45,6 +46,19 @@ type ServicePage = {
 };
 
 const fr: Record<ServiceSlug, ServicePage> = {
+  'creation-application-sur-mesure-mali': {
+    eyebrow: "Création d’application · Mali et à distance",
+    title: "Développement d’applications web sur mesure au Mali",
+    promise: "SHAMSI Digital conçoit à Bamako des applications web métier adaptées à vos opérations. On cadre d’abord un parcours utile, puis on teste un premier lot avant de l’étendre.",
+    audience: "Entreprises, établissements et associations qui veulent créer un outil adapté à leur façon de travailler.",
+    pains: ["Saisies répétées dans plusieurs fichiers", "Suivi des opérations dispersé entre papier et tableurs", "Un logiciel standard ne couvre pas le parcours dont votre équipe a besoin"],
+    deliverables: ["Périmètre et critères de validation convenus", "Interface web, API et données selon le lot retenu", "Démonstration sur données fictives et documentation de prise en main"],
+    proof: "Nos exemples publics montrent deux parcours métier différents. Ils ne constituent ni une promesse de résultats ni une preuve de déploiement chez un client.",
+    firstStep: "Quel parcours voulez-vous faire fonctionner en premier ?",
+    cta: "Décrire mon projet d’application",
+    seoTitle: "Développement d’applications web sur mesure au Mali | SHAMSI Digital",
+    seoDescription: "Création d’applications web métier à Bamako et à distance : premier parcours, prototype validable et exemples KalanSUP et file d’attente.",
+  },
   'consultant-informatique-bamako': {
     eyebrow: 'Missions de conseil et d’exécution',
     title: 'Un consultant informatique à Bamako capable de cadrer, construire et transmettre.',
@@ -157,6 +171,19 @@ const fr: Record<ServiceSlug, ServicePage> = {
 };
 
 const en: Record<ServiceSlug, ServicePage> = {
+  'creation-application-sur-mesure-mali': {
+    eyebrow: "New application development · Mali and remote",
+    title: "Custom web application development in Mali",
+    promise: "SHAMSI Digital designs business web applications in Bamako around how your team works. First we scope a useful workflow, then we test a first release before expanding it.",
+    audience: "Businesses, institutions and nonprofits creating a tool around a specific way of working.",
+    pains: ["Repeated data entry across files", "Operations split between paper and spreadsheets", "Off-the-shelf software does not fit the workflow your team needs"],
+    deliverables: ["Agreed scope and acceptance criteria", "Web interface, API and data depending on the agreed scope", "Demo with fictional data and handover documentation"],
+    proof: "Our public examples show two different business workflows. They do not guarantee results or establish a client deployment.",
+    firstStep: "Which workflow should work first?",
+    cta: "Describe my application project",
+    seoTitle: "Custom web application development in Mali | SHAMSI Digital",
+    seoDescription: "Custom business web apps in Bamako and remotely: scope the first workflow, validate a prototype, and see KalanSUP and digital queue examples.",
+  },
   'consultant-informatique-bamako': {
     eyebrow: 'Consulting and delivery assignments',
     title: 'A Bamako-based IT consultant who can scope, build and train.',
