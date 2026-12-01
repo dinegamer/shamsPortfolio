@@ -27,7 +27,8 @@ const copy = {
     offers: [
       ['Maintenance informatique et support au Mali', 'Diagnostiquer une panne, remettre en service les postes ou logiciels concernés et documenter l’intervention. L’assistance à distance est possible pour les problèmes logiciels.', '?service=maintenance#contact'],
       ['Création et refonte de sites web', 'Mettre en ligne un site vitrine ou institutionnel utilisable sur mobile, avec un parcours clair pour contacter votre équipe ou demander un devis.', '?service=developpement-application-mali#contact'],
-      ['Développement et reprise d’applications', 'Créer ou remettre en service un outil métier : interfaces React, API, bases de données, corrections et mise en ligne par lots.', 'developpement-application-mali'],
+      ['Création d’application sur mesure', 'Concevoir un nouvel outil métier, en commençant par un parcours à valider.', 'creation-application-sur-mesure-mali'],
+      ['Reprise d’application existante', 'Diagnostiquer et corriger un parcours bloqué dans une application déjà en service ou en cours de livraison.', 'developpement-application-mali'],
       ['Reporting & systèmes d’information pour les ONG', 'Commencer par un lot limité : données existantes, indicateurs convenus, tableau de bord et guide de mise à jour. Le périmètre est validé avant devis.', 'consultant-si-ong'],
       ['Conseil informatique et audit SI', 'Identifier ce qui ralentit votre équipe, prioriser les corrections et traduire un besoin en cahier des charges ou en plan de mise en œuvre.', 'consultant-informatique-bamako']
     ],
@@ -58,7 +59,8 @@ const copy = {
     offers: [
       ['IT maintenance and support in Mali', 'Diagnose a fault, restore affected workstations or software, and document the work. Remote assistance is available for software issues.', '?service=maintenance#contact'],
       ['Website design and redevelopment', 'Launch a mobile-friendly business or institutional website that makes it easy for visitors to contact your team or request a quote.', '?service=developpement-application-mali#contact'],
-      ['Application development and recovery', 'Build or restore a business tool: React interfaces, APIs, databases, bug fixes and deployment in stages.', 'developpement-application-mali'],
+      ['Custom application development', 'Build a new business tool, starting with a workflow you can validate.', 'creation-application-sur-mesure-mali'],
+      ['Existing application recovery', 'Diagnose and fix a stalled workflow in an existing application.', 'developpement-application-mali'],
       ['Reporting & information systems for NGOs', 'Start with a limited package: existing data, agreed indicators, a dashboard and an update guide. Scope is validated before a quote.', 'consultant-si-ong'],
       ['IT consulting and systems audits', 'Find what is slowing down your team, prioritize fixes and turn your needs into specifications or an implementation plan.', 'consultant-informatique-bamako']
     ],

@@ -29,8 +29,8 @@ test('French maintenance route is discoverable without a non-existent English al
   expect(xml).toContain(`<loc>${canonical}</loc>`);
   expect(xml).not.toMatch(/\/en\/services\/maintenance-informatique-bamako/);
   for (const [source, date] of [
-    ['/fr', '2026-11-22'], ['/fr/shamsi-digital', '2026-11-22'],
-    ['/en', '2026-11-14'], ['/en/shamsi-digital', '2026-11-14']
+    ['/fr', '2026-12-01'], ['/fr/shamsi-digital', '2026-12-01'],
+    ['/en', '2026-12-01'], ['/en/shamsi-digital', '2026-12-01']
   ]) {
     expect(xml).toContain(`<loc>https://shamsi-dev.vercel.app${source}</loc>\n<lastmod>${date}T00:00:00.000Z</lastmod>`);
   }

@@ -23,7 +23,7 @@ const indexedPaths = [
   '/mentions-legales',
   '/guides/choisir-consultant-informatique-mali',
   '/guides/file-attente-clinique-mali',
-  ...['consultant-informatique-bamako', 'kalansup-universites', 'kalanplus-ecoles', 'smartcare-cliniques', 'developpement-application-mali', 'consultant-si-ong'].map(slug => `/services/${slug}`),
+  ...['consultant-informatique-bamako', 'kalansup-universites', 'kalanplus-ecoles', 'smartcare-cliniques', 'creation-application-sur-mesure-mali', 'developpement-application-mali', 'consultant-si-ong'].map(slug => `/services/${slug}`),
   ...projectSlugs.map((slug) => `/projects/${slug}`)
 ];
 
@@ -292,8 +292,11 @@ test('sitemap reports the significant service updates without changing the proje
     (url) => url.includes(`<loc>${siteUrl}/${locale}${path}</loc>`)
   );
   for (const locale of locales) {
-    for (const path of ['/services/consultant-informatique-bamako', '/services/developpement-application-mali', '/services/kalansup-universites']) {
+    for (const path of ['/services/consultant-informatique-bamako', '/services/kalansup-universites']) {
       expect(entry(locale, path)).toContain('<lastmod>2026-11-29T00:00:00.000Z</lastmod>');
+    }
+    for (const path of ['/services/developpement-application-mali', '/services/creation-application-sur-mesure-mali']) {
+      expect(entry(locale, path)).toContain('<lastmod>2026-12-01T00:00:00.000Z</lastmod>');
     }
     expect(entry(locale, '/projects/kalansup')).toContain('<lastmod>2026-11-27T00:00:00.000Z</lastmod>');
   }

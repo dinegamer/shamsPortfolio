@@ -16,7 +16,7 @@ export function ServiceDetail({ locale, slug }: { locale: Locale; slug: ServiceS
     '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
     name: page.title, description: page.promise, url,
     provider: { '@id': organizationId }, broker: { '@id': personId },
-    areaServed: slug === 'developpement-application-mali'
+    areaServed: ['creation-application-sur-mesure-mali', 'developpement-application-mali'].includes(slug)
       ? ['Mali', 'Worldwide (remote development)']
       : ['Mali', 'Guinea', 'Francophone Africa'], inLanguage: locale
   };
@@ -35,6 +35,15 @@ export function ServiceDetail({ locale, slug }: { locale: Locale; slug: ServiceS
     </header>
     {slug === 'kalansup-universites' ? <ServiceEvidence locale={locale} kind="campus" /> : null}
     {slug === 'developpement-application-mali' ? <ServiceEvidence locale={locale} kind="reprise" /> : null}
+    {slug === 'creation-application-sur-mesure-mali' ? <section className="mx-auto max-w-6xl space-y-5 px-6 pt-14" aria-labelledby="custom-app-evidence">
+      <h2 id="custom-app-evidence" className="text-2xl font-semibold">{locale === 'fr' ? 'Deux exemples de parcours à examiner' : 'Two example workflows to review'}</h2>
+      <ul className="list-disc space-y-3 pl-5 text-white/75">
+        <li><Link className="text-brand-400 underline" href={`/${locale}/projects/kalansup`}>KalanSUP</Link>{locale === 'fr' ? ' : gestion universitaire, démonstrations sur données fictives.' : ': university management, with demonstrations using fictional data.'}</li>
+        <li><Link className="text-brand-400 underline" href={`/${locale}/projects/digital-queue`}>{locale === 'fr' ? 'Prototype de file d’attente' : 'Digital queue prototype'}</Link>{locale === 'fr' ? ' : parcours de prise en charge illustré dans un contexte bancaire.' : ': queue workflows illustrated in a banking context.'}</li>
+      </ul>
+      <Link className="inline-flex min-h-11 items-center text-brand-400 underline" href={`/${locale}/services/developpement-application-mali`}>{locale === 'fr' ? 'Vous avez déjà une application bloquée ? Voir le service de reprise.' : 'Already have a stalled application? See the recovery service.'}</Link>
+    </section> : null}
+    {slug === 'developpement-application-mali' ? <div className="mx-auto max-w-6xl px-6 pt-8"><Link className="inline-flex min-h-11 items-center text-brand-400 underline" href={`/${locale}/services/creation-application-sur-mesure-mali`}>{locale === 'fr' ? 'Vous partez de zéro ? Voir la création d’application sur mesure.' : 'Starting from scratch? See custom application development.'}</Link></div> : null}
     <section className="px-6 py-20"><div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2">
       <Block title={locale === 'fr' ? 'Pour qui ?' : 'Who is it for?'}><p>{page.audience}</p></Block>
       <Block title={locale === 'fr' ? 'Problèmes traités' : 'Problems addressed'}><List items={page.pains} /></Block>
