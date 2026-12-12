@@ -1,24 +1,32 @@
 const storageKey = 'shamsi-lead-origin-v1';
-const googleProfile = { source: 'google', medium: 'organic', campaign: 'gbp' } as const;
+const knownOrigins = [
+  { source: 'google', medium: 'organic', campaign: 'gbp' },
+  { source: 'linkedin', medium: 'organic_social', campaign: 'accueil_pilote' },
+  { source: 'pinterest', medium: 'organic_social', campaign: 'accueil_pilote' }
+] as const;
 const unknownOrigin = { source: 'unknown', medium: '', campaign: '' } as const;
 
-function isGoogleProfile(value: unknown) {
-  if (!value || typeof value !== 'object') return false;
+function findKnownOrigin(value: unknown) {
+  if (!value || typeof value !== 'object') return undefined;
   const origin = value as Record<string, unknown>;
-  return origin.source === 'google' && origin.medium === 'organic' && origin.campaign === 'gbp';
+  return knownOrigins.find(candidate => candidate.source === origin.source &&
+    candidate.medium === origin.medium && candidate.campaign === origin.campaign);
 }
 
-// Only the known campaign is retained for this tab; never store form data or arbitrary query strings.
+// Retain only an allowlisted campaign for this tab, never form data or arbitrary query strings.
 export function getLeadAttribution() {
   if (typeof window === 'undefined') return unknownOrigin;
   const params = new URLSearchParams(window.location.search);
-  if (params.get('utm_source') === 'google' && params.get('utm_medium') === 'organic' && params.get('utm_campaign') === 'gbp') {
-    try { window.sessionStorage.setItem(storageKey, JSON.stringify(googleProfile)); } catch { /* Storage may be blocked. */ }
-    return googleProfile;
+  const current = findKnownOrigin({
+    source: params.get('utm_source'), medium: params.get('utm_medium'), campaign: params.get('utm_campaign')
+  });
+  if (current) {
+    try { window.sessionStorage.setItem(storageKey, JSON.stringify(current)); } catch { /* Storage may be blocked. */ }
+    return current;
   }
   try {
     const saved: unknown = JSON.parse(window.sessionStorage.getItem(storageKey) ?? 'null');
-    if (isGoogleProfile(saved)) return googleProfile;
+    return findKnownOrigin(saved) ?? unknownOrigin;
   } catch { /* Missing or unavailable storage must not block contact. */ }
   return unknownOrigin;
 }

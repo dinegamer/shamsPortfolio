@@ -136,3 +136,30 @@ test('home exposes services before projects and removes internal capture notes',
   await expect(page.getByText('Aucune capture locale disponible dans ce dépôt.')).toHaveCount(0);
   await expect(page.locator('#top a[href="#contact"]')).toBeVisible();
 });
+
+for (const locale of ['fr', 'en']) {
+  test(`${locale}: queue demo funnels into a dedicated enquiry without changing other projects`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let payload: Record<string, string> = {};
+    await page.route(endpoint, async route => {
+      payload = route.request().postDataJSON();
+      await route.fulfill({ json: { success: true } });
+    });
+    await page.goto(`/${locale}/projects/digital-queue`);
+    const cta = locale === 'fr' ? 'Voir la démo pour mon accueil' : 'See the demo for my reception area';
+    await page.locator('main header').getByRole('link', { name: cta }).click();
+    await expect(page).toHaveURL(/shamsi-digital\?project=digital-queue#contact$/);
+    await expect(page.getByRole('heading', { name: cta })).toBeVisible();
+    await expect(page.locator('#contact-service')).toHaveValue('file-attente-virtuelle');
+    await expect(page.locator('#contact-message-help')).toContainText(locale === 'fr' ? 'Quel guichet' : 'Which counter');
+    await expect(page.locator('#contact [required]')).toHaveCount(3);
+    await fillEnquiry(page);
+    await page.getByRole('button', { name: locale === 'fr' ? 'Demander la démo' : 'Request the demo' }).click();
+    await expect(page.getByRole('status')).toBeVisible();
+    expect(payload).toMatchObject({ project: 'digital-queue', service: 'file-attente-virtuelle', language: locale });
+    expect(payload._subject).toContain(locale === 'fr' ? 'Demander la démo' : 'Request the demo');
+    await page.goto(`/${locale}/shamsi-digital?project=storesup#contact`);
+    await expect(page.locator('#contact-service')).toHaveValue('developpement-application-mali');
+    await expect(page.getByRole('heading', { name: cta })).toHaveCount(0);
+  });
+}
