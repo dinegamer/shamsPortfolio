@@ -1,13 +1,13 @@
 export const contactServices = [
   'creation-application-sur-mesure-mali', 'developpement-application-mali', 'consultant-informatique-bamako',
   'data-automatisation', 'consultant-si-ong', 'kalansup-universites',
-  'kalanplus-ecoles', 'smartcare-cliniques', 'formation', 'maintenance', 'other'
+  'kalanplus-ecoles', 'smartcare-cliniques', 'file-attente-virtuelle', 'formation', 'maintenance', 'other'
 ] as const;
 export type ContactService = typeof contactServices[number];
 
 const projectServices: Record<string, ContactService> = {
   kalansup: 'kalansup-universites', storesup: 'developpement-application-mali',
-  'agritech-mali': 'data-automatisation', 'digital-queue': 'developpement-application-mali'
+  'agritech-mali': 'data-automatisation', 'digital-queue': 'file-attente-virtuelle'
 };
 
 export function isContactService(value: unknown): value is ContactService {

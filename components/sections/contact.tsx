@@ -25,6 +25,7 @@ export function Contact() {
   const [error, setError] = useState('');
   const [service, setService] = useState('');
   const [project, setProject] = useState('');
+  const isQueueDemo = service === 'file-attente-virtuelle';
 
   useEffect(() => {
     mounted.current = true;
@@ -84,12 +85,14 @@ export function Contact() {
     } catch { /* Private browsing must not block an enquiry. */ }
     const selected = isContactService(value('service')) ? value('service') : '';
     const serviceLabel = selected ? t(`services.${selected}`) : t('services.other');
+    const enquiryLabel = selected === 'file-attente-virtuelle'
+      ? t('queueDemo.submit') : locale === 'fr' ? 'Demande de devis' : 'Quote enquiry';
     const payload = {
       name: value('name'), email: value('email'), organization: value('organization'),
       message: value('message'), service: selected, service_label: serviceLabel,
       project, language: locale, ...getLeadAttribution(),
       _replyto: value('email'),
-      _subject: `[SHAMSI DIGITAL] ${locale === 'fr' ? 'Demande de devis' : 'Quote enquiry'} — ${serviceLabel}`,
+      _subject: `[SHAMSI DIGITAL] ${enquiryLabel} — ${serviceLabel}`,
       _template: 'table', _captcha: 'false', _honey: '',
       _url: `https://shamsi-dev.vercel.app${window.location.pathname}`
     };
@@ -125,8 +128,8 @@ export function Contact() {
           <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
             <div className="min-w-0 border-b border-white/10 p-6 md:p-10 lg:border-b-0 lg:border-r">
               <p className="mb-3 text-sm uppercase tracking-[0.3em] text-brand-400">{t('kicker')}</p>
-              <h2 id="contact-title" className="text-3xl font-bold tracking-tight md:text-5xl">{t('title')}</h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/65">{t('body')}</p>
+              <h2 id="contact-title" className="text-3xl font-bold tracking-tight md:text-5xl">{isQueueDemo ? t('queueDemo.title') : t('title')}</h2>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/65">{isQueueDemo ? t('queueDemo.body') : t('body')}</p>
               <div className="mt-8"><ContactActions /></div>
               <div className="mt-8 flex items-start gap-3 rounded-xl border border-brand-400/15 bg-brand-400/[0.05] p-4">
                 <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" />
@@ -167,7 +170,7 @@ export function Contact() {
                     </FormField>
                   </div>
                   <FormField label={t('fields.message')} htmlFor="contact-message">
-                    <p id="contact-message-help" className="mb-3 text-sm leading-relaxed text-slate-300">{t('messageHelp')}</p>
+                    <p id="contact-message-help" className="mb-3 text-sm leading-relaxed text-slate-300">{isQueueDemo ? t('queueDemo.help') : t('messageHelp')}</p>
                     <textarea id="contact-message" name="message" required maxLength={3000} rows={5} className="contact-input resize-y" aria-describedby="contact-message-help" />
                   </FormField>
                   <input type="hidden" name="_subject" value="[SHAMSI DIGITAL] Contact" />
@@ -180,7 +183,7 @@ export function Contact() {
                   {status === 'error' ? <p role="alert" className="text-sm leading-relaxed text-amber-300">{error}</p> : null}
                   <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 font-semibold text-black transition hover:bg-brand-400 disabled:cursor-wait disabled:opacity-60 sm:w-auto">
                     {status === 'sending' ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <ArrowRight aria-hidden="true" className="h-4 w-4" />}
-                    {status === 'sending' ? t('sending') : t('submit')}
+                    {status === 'sending' ? t('sending') : isQueueDemo ? t('queueDemo.submit') : t('submit')}
                   </button>
                   {status === 'sending' ? <p aria-live="polite" className="text-sm text-white/65">{t('pending')}</p> : null}
                   </fieldset>

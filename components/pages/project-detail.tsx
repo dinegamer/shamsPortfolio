@@ -25,6 +25,7 @@ export function ProjectDetail({ locale, slug }: ProjectDetailProps) {
   const content = portfolioContent[locale];
   const project = content.projects[slug];
   const labels = content.projectLabels;
+  const queueDemoLabel = locale === 'fr' ? 'Voir la démo pour mon accueil' : 'See the demo for my reception area';
   const navigation = content.navigation;
   const related = projectSlugs.filter((item) => item !== slug);
   const projectUrl = `https://shamsi-dev.vercel.app/${locale}/projects/${slug}`;
@@ -80,7 +81,7 @@ export function ProjectDetail({ locale, slug }: ProjectDetailProps) {
             {project.summary}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={contactHref(locale, { project: slug })} className="inline-flex min-h-11 items-center rounded-full bg-brand-500 px-6 py-3 font-semibold text-black hover:bg-brand-400">{locale === 'fr' ? 'Discuter d’un projet similaire' : 'Discuss a similar project'}</Link>
+            <Link href={contactHref(locale, { project: slug })} className="inline-flex min-h-11 items-center rounded-full bg-brand-500 px-6 py-3 font-semibold text-black hover:bg-brand-400">{slug === 'digital-queue' ? queueDemoLabel : locale === 'fr' ? 'Discuter d’un projet similaire' : 'Discuss a similar project'}</Link>
             {project.github ? (
               <a
                 href={project.github}
@@ -211,7 +212,7 @@ export function ProjectDetail({ locale, slug }: ProjectDetailProps) {
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-semibold text-black transition hover:bg-brand-400"
             >
               <Mail className="h-4 w-4" />
-              {locale === 'fr' ? 'Demander un devis' : 'Request a quote'}
+              {slug === 'digital-queue' ? queueDemoLabel : locale === 'fr' ? 'Demander un devis' : 'Request a quote'}
             </a>
             <a
               href={linkedInUrl}
